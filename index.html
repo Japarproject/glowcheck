@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GlowCheck — Beauty Analysis</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">✿ GlowCheck</a><span>Beauty analysis assistant</span></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">YOUR PERSONAL BEAUTY GUIDE</div>
+    <h1>Kenali kulitmu,<br><em>temukan warna terbaikmu.</em></h1>
+    <p>Unggah foto atau gunakan kamera untuk mendapatkan analisis kulit wajah, rekomendasi foundation, dan pilihan warna lip tint secara terpisah.</p>
+    <div class="privacy">✦ Analisis edukasi kecantikan · Bukan diagnosis medis</div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel photo-panel">
+      <div class="section-head"><div><span class="step">01</span><h2>Foto wajah</h2></div><span class="small">JPG, PNG, WEBP · maks. 10 MB</span></div>
+      <div class="camera-box">
+        <video id="camera" autoplay playsinline muted hidden></video>
+        <img id="preview" alt="Pratinjau foto" hidden>
+        <div id="placeholder" class="placeholder"><div class="face-icon">☺</div><b>Foto wajahmu di sini</b><span>Gunakan pencahayaan alami dan hadap kamera.</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="startCamera">Buka kamera</button>
+        <button class="btn secondary" id="capture" disabled>Ambil foto</button>
+        <button class="btn secondary" id="mirror" disabled>↔ Mirror</button>
+        <label class="btn secondary upload">Unggah foto<input id="upload" type="file" accept="image/*"></label>
+        <button class="btn text-btn" id="reset">Ulangi</button>
+      </div>
+      <p class="hint" id="cameraHint">Izinkan akses kamera jika browser memintanya.</p>
+    </div>
+
+    <div class="panel analysis-panel">
+      <div class="section-head"><div><span class="step">02</span><h2>Pilih analisis</h2></div></div>
+      <div class="mode-list">
+        <button class="mode active" data-type="skin"><span class="mode-icon">♡</span><span><b>Masalah kulit wajah</b><small>Tekstur, minyak, jerawat, kemerahan & saran perawatan</small></span><span class="arrow">↗</span></button>
+        <button class="mode" data-type="foundation"><span class="mode-icon">◒</span><span><b>Rekomendasi foundation</b><small>Undertone, perkiraan shade & cara mencocokkan</small></span><span class="arrow">↗</span></button>
+        <button class="mode" data-type="lip"><span class="mode-icon">♡</span><span><b>Warna lip tint</b><small>Warna natural, bold & rekomendasi swatch</small></span><span class="arrow">↗</span></button>
+      </div>
+      <div class="selected-info" id="selectedInfo">Analisis kondisi kulit wajah dan saran perawatan dasar.</div>
+      <button class="btn primary full" id="analyze" disabled>Analisis sekarang <span>→</span></button>
+      <p class="hint">Foto diproses oleh layanan Gemini AI setelah kamu menekan tombol analisis.</p>
+    </div>
+  </section>
+
+  <section id="resultSection" class="result-section" hidden>
+    <div class="result-title"><div><span class="step">03</span><h2>Hasil analisismu</h2></div><span class="result-type" id="resultType"></span></div>
+    <div class="result-grid">
+      <article class="panel result-copy"><div class="loading" id="loading" hidden><span class="spinner"></span>AI sedang menganalisis foto...</div><div id="resultText" class="markdown"></div></article>
+      <aside class="panel examples"><h3 id="exampleTitle">Referensi visual</h3><p id="exampleDesc">Contoh visual pendukung rekomendasi.</p><div id="exampleVisual"></div><p class="disclaimer">Contoh warna/ilustrasi bersifat referensi. Hasil di layar dapat berbeda dari warna asli.</p></aside>
+    </div>
+  </section>
+  <footer>GlowCheck © 2026 <span>Made for your everyday beauty journey</span></footer>
+</main>
+<script src="/static/script.js"></script>
+</body></html>
